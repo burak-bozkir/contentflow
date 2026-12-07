@@ -1,0 +1,59 @@
+{
+  "icerik": "B-03 Instagram karusel",
+  "surum": "v1 (ilk hakem turu)",
+  "ton_tutarliligi": {
+    "sadelik": 4,
+    "sakinlik": 4,
+    "samimiyet": 4,
+    "eyleme_donukluk": 4,
+    "dogruluk": 3,
+    "ortalama": 3.8,
+    "sorunlu_cumleler": [
+      {
+        "cumle": "1. tuzak: Link, kargo şirketinin adresi değil. Tanımadığınız alan adına dokunmayın. (Slayt 3)",
+        "neden": "Örnek SMS'te gönderen yalnızca 'KARGO' ve hiçbir şirket adı geçmiyor. Okur, linkin hangi şirketin adresi olmadığını anlayamaz. Asıl işaret olan belirsiz gönderen adı hiçbir slaytta tuzak olarak geçmiyor.",
+        "oneri": "1. tuzak: Gönderen 'KARGO' diye bir etiket, hangi şirket olduğu belli değil. Link de tanıdığınız bir adrese benzemiyor. Tanımadığınız alan adına dokunmayın."
+      },
+      {
+        "cumle": "3. tuzak: Bir kargo bekliyor muydunuz? (Slayt 4)",
+        "neden": "Bu bir tuzak değil, okura sorulan bir soru. 'Tuzak' çerçevesiyle tutmuyor ve ne yapılacağını söylemiyor.",
+        "oneri": "3. tuzak: Beklemediğiniz bir kargo mesajı. Önce kendinize sorun: Bir kargo bekliyor muydum?"
+      },
+      {
+        "cumle": "Kargonuzu yalnızca şirketin uygulamasından kontrol edin. (Slayt 5)",
+        "neden": "'Yalnızca' mutlak bir ifade. Açıklama metni 'uygulamasından ya da sitesinden' diyor; slayt ile açıklama çelişiyor.",
+        "oneri": "Kargonuzu mesajdaki linkten değil, şirketin kendi uygulamasından ya da sitesinden kontrol edin."
+      },
+      {
+        "cumle": "2. tuzak: \"24 saat\" baskısı. (Slayt 4)",
+        "neden": "Telegram gibi sıkışık; neden tuzak olduğu söylenmiyor.",
+        "oneri": "2. tuzak: \"24 saat içinde\" diyerek acele ettiriyor. Acele varsa bir dakika durun."
+      },
+      {
+        "cumle": "Dolandırıcılar da bunu biliyor. 🎣 (Açıklama)",
+        "neden": "Hafif tehditkâr bir geçiş cümlesi; açıklamada oltalama kavramı hiç açıklanmıyor.",
+        "oneri": "Bu yüzden oltalama mesajları da kargo kılığında geliyor. 🎣"
+      }
+    ]
+  },
+  "anahtar_kelime": {
+    "hedef_kelime_geciyor_mu": true,
+    "baslikta_mi": false,
+    "dogal_mi": "eksik"
+  },
+  "telif_kontrolu": {
+    "isim_bazli_stil_taklidi": false,
+    "gercek_marka_veya_logo_atfi": false,
+    "alinti_kaynaksiz_mi": false,
+    "not": "İhlal yok. Gönderen genel 'KARGO', alan adı .example, logo yok. 'Oltalama' yalnızca hashtag olarak geçiyor; 'phishing' ilk kullanım kuralı uygulanmamış."
+  },
+  "kaynak_dogrulama": {
+    "dogrulanmasi_gereken_iddialar": [
+      {"iddia": "Kargo takibinin resmi kanalı şirketin uygulaması/sitesidir; SMS linki kullanılmamalı.", "risk": "orta", "aranacak_kaynak": "Kargo firmalarının resmi güvenlik uyarıları, BTK/USOM SMS dolandırıcılığı uyarıları"},
+      {"iddia": "Kargo mesajları günlük hayatın parçası; dolandırıcılar da bunu biliyor.", "risk": "düşük", "aranacak_kaynak": "USOM/BTK kargo temalı SMS oltalaması duyuruları"},
+      {"iddia": "İşaretlerin tamamı profildeki linkte.", "risk": "düşük", "aranacak_kaynak": "Yayın günü profil linkinin çalıştığının iç kontrolü"}
+    ]
+  },
+  "yayina_hazir_mi": false,
+  "tek_cumlelik_karar": "Ortalama 3.8 (<4.0): Slayt 3 SMS'le tutarsız, slayt 5 açıklamayla çelişiyor, 3. tuzak aslında soru ve hedef kelimeler başlıkta yok; düzeltilmeden yayınlanmamalı."
+}

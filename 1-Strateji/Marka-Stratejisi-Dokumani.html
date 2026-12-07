@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Bekçi · Marka Stratejisi Dokümanı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0F1B2D;--amber:#F5A524;--chalk:#F7F4EE;--green:#2BB673;--coral:#E8574B;--ink:#1B2433;--muted:#5A6475;--line:#E2DCCF}
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#D9D4C7;font-family:Inter,system-ui,sans-serif;color:var(--ink);font-size:9pt;line-height:1.42}
+  .page{width:210mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,.18);display:flex;flex-direction:column}
+  @media print{body{background:none}.page{margin:0;box-shadow:none;page-break-after:always}}
+
+  header{background:var(--navy);color:var(--chalk);padding:9mm 14mm 8mm;display:flex;align-items:center;gap:5mm;position:relative}
+  header::after{content:"";position:absolute;right:-20mm;top:-30mm;width:90mm;height:90mm;border-radius:50%;background:radial-gradient(circle,rgba(245,165,36,.28),transparent 65%)}
+  header svg{width:15mm;height:15mm;flex:none}
+  header h1{font-family:Poppins,sans-serif;font-weight:700;font-size:25pt;line-height:1}
+  header .sub{font-size:9pt;color:#B9C3D2;margin-top:1.5mm}
+  header .slogan{margin-left:auto;text-align:right;font-family:Poppins,sans-serif;font-size:11pt;line-height:1.3;z-index:1}
+  header .slogan b{color:var(--amber);font-weight:600}
+  .strip{background:var(--amber);color:var(--navy);font-family:'Roboto Mono',monospace;font-size:7.5pt;letter-spacing:.12em;padding:1.8mm 14mm;text-transform:uppercase}
+  .mini{background:var(--navy);color:var(--chalk);padding:4mm 14mm;display:flex;align-items:center;gap:3mm}
+  .mini svg{width:7mm;height:7mm}
+  .mini b{font-family:Poppins,sans-serif;font-size:12pt}
+  .mini span{margin-left:auto;font-size:8pt;color:#B9C3D2}
+
+  main{padding:5mm 14mm 0;flex:1;display:flex;flex-direction:column;gap:3.6mm}
+  h2{font-family:Poppins,sans-serif;font-weight:600;font-size:11.5pt;color:var(--navy);display:flex;align-items:center;gap:2.5mm;margin-bottom:2mm}
+  h2 .n{font-family:'Roboto Mono',monospace;font-size:8pt;color:var(--navy);background:var(--amber);border-radius:1mm;padding:.4mm 1.6mm}
+  p{margin-bottom:1.5mm}
+  .lead{font-size:9.8pt}
+  .quote{border-left:1.2mm solid var(--amber);background:var(--chalk);padding:2.5mm 4mm;font-size:9.4pt;margin-top:1mm}
+  .quote b{color:var(--navy)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+  .box{border:1px solid var(--line);border-radius:2mm;padding:2.8mm 3.2mm;background:#fff}
+  .box h3{font-family:Poppins,sans-serif;font-size:9.6pt;font-weight:600;color:var(--navy);margin-bottom:1mm}
+  .box .tag{font-family:'Roboto Mono',monospace;font-size:7pt;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .val .k{font-family:Poppins,sans-serif;font-weight:700;color:var(--amber);font-size:15pt;line-height:1}
+  table{width:100%;border-collapse:collapse;font-size:8.6pt}
+  th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:1.1mm 2mm;font-size:8pt}
+  td{border-bottom:1px solid var(--line);padding:.9mm 2mm;vertical-align:top}
+  tr:nth-child(even) td{background:#FBFAF6}
+  .pal{display:flex;height:11mm;border-radius:1.5mm;overflow:hidden;border:1px solid var(--line)}
+  .pal div{display:flex;align-items:flex-end;padding:1mm 1.5mm;font-family:'Roboto Mono',monospace;font-size:6.5pt}
+  .yes{color:#1E8B55;font-weight:600}.no{color:var(--coral);font-weight:600}
+  ul{padding-left:4mm}li{margin-bottom:.6mm}
+  .two-voice{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+  .two-voice div{border-radius:2mm;padding:2.5mm 3mm;font-size:8.8pt}
+  .bad{background:#FBE9E7;border:1px solid #F2C9C4}
+  .good{background:#E6F5EC;border:1px solid #BFE5CE}
+  .bad s{text-decoration-color:rgba(232,87,75,.6)}
+  .lbl{font-family:'Roboto Mono',monospace;font-size:7pt;letter-spacing:.1em;display:block;margin-bottom:1mm}
+  .flow{display:flex;align-items:stretch;gap:1.5mm;font-size:8.2pt}
+  .flow .st{flex:1;background:var(--chalk);border:1px solid var(--line);border-radius:2mm;padding:2mm 2.4mm}
+  .flow .st b{display:block;font-family:Poppins,sans-serif;color:var(--navy);font-size:8.8pt}
+  .flow .ar{align-self:center;color:var(--amber);font-weight:700;font-size:11pt}
+  .flow .st.dark{background:var(--navy);color:var(--chalk);border-color:var(--navy)}
+  .flow .st.dark b{color:var(--amber)}
+  footer{padding:3mm 14mm;font-size:7.2pt;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;margin-top:1mm}
+</style>
+</head>
+<body>
+
+<!-- =============================== SAYFA 1 =============================== -->
+<section class="page">
+  <header>
+    <svg viewBox="0 0 64 64"><circle cx="32" cy="35" r="26" fill="#F5A524" opacity=".16"/><path d="M25 19V13a7 7 0 0 1 14 0v6" stroke="#F5A524" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M19 19h26l-3.5 5h-19z" fill="#F5A524"/><rect x="22" y="24" width="20" height="23" rx="4" fill="none" stroke="#F5A524" stroke-width="3"/><path d="M32 29.5c4.2 4.8 4.2 9 0 12-4.2-3-4.2-7.2 0-12z" fill="#F5A524"/><rect x="18.5" y="47" width="27" height="5" rx="2.5" fill="#F5A524"/></svg>
+    <div>
+      <h1>Bekçi</h1>
+      <div class="sub">Marka Stratejisi Dokümanı · KOBİ'ler için siber güvenlik farkındalık platformu</div>
+    </div>
+    <div class="slogan">Siz işinize bakın.<br><b>Bekçi nöbette.</b></div>
+  </header>
+  <div class="strip">ContentFlow · Yapay Zeka ile İçerik Üretimi Final Projesi · Kurgusal marka</div>
+
+  <main>
+    <section>
+      <h2><span class="n">01</span>Marka hikâyesi ve konumlandırma</h2>
+      <p class="lead">Eski mahallelerde bekçi, herkes uyurken sokakları dolaşırdı. Kapınızı açık unuttuysanız azarlamaz, sadece haber verirdi. Bugün küçük işletmelerin kapıları dijital: e-posta kutuları, şifreler, linkler. Siber güvenlik iletişiminde ise kafatasları, kırmızı alarmlar ve "hacklenmek üzeresiniz!" uyarıları, yani <b>korku dili</b>, tanıdık bir görüntü. Korkan insan öğrenmez; ya donar ya kaçar. <b>Bekçi, siber güvenliği korkuyla değil alışkanlıkla öğretmek için var.</b></p>
+      <div class="grid2" style="margin-top:2mm">
+        <div class="box">
+          <span class="tag">Ürün</span>
+          <h3>Ne yapar?</h3>
+          <ul>
+            <li>Ayda bir <b>zararsız sahte oltalama e-postası</b> gönderip ekibin tepkisini ölçer.</li>
+            <li>Tuzağa düşen çalışana anında <b>3 dakikalık mikro eğitim</b> açar.</li>
+            <li>Yöneticiye tek sayfalık <b>Bekçi Skoru</b> raporu gönderir.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <span class="tag">Rakip analizi (4 rakip, doğrulandı)</span>
+          <h3>Boşluk: KOBİ + samimi + Türkçe</h3>
+          <p>KnowBe4 ve Keepnet Labs kurumsal ve teknik; Hoxhunt ve SoSafe sıcak ama Türkiye'ye özgü değil. <b>Küçük işletmeye özel, yerel kültürle konuşan sıcak bir ses</b> pazarda boş duruyor.</p>
+        </div>
+      </div>
+      <div class="quote" style="margin-top:3mm"><b>Konumlandırma:</b> IT ekibi olmayan Türk KOBİ'leri için Bekçi, çalışanları <b>korkutmadan</b> oltalama saldırılarına hazırlayan farkındalık platformudur; çünkü güvenliği bir kerelik eğitim olarak değil, <b>aylık bir alışkanlık</b> olarak kurar.</div>
+    </section>
+
+    <section>
+      <h2><span class="n">02</span>Marka kimliği</h2>
+      <div class="grid3">
+        <div class="box val"><div class="k">S</div><h3>Sade</h3>Jargon yok. Teknik terim varsa hemen açıklanır.</div>
+        <div class="box val"><div class="k">S</div><h3>Sakin</h3>Korku dili yok. Uyarırız ama bağırmayız.</div>
+        <div class="box val"><div class="k">S</div><h3>Sürekli</h3>Güvenlik bir kerelik iş değil, aylık bir alışkanlıktır.</div>
+      </div>
+      <div class="grid2" style="margin-top:3mm;grid-template-columns:1.15fr 1fr">
+        <div>
+          <div class="pal">
+            <div style="flex:6;background:#0F1B2D;color:#F7F4EE">Gece Laciverti #0F1B2D</div>
+            <div style="flex:2.5;background:#F7F4EE">Kireç #F7F4EE</div>
+            <div style="flex:1.6;background:#F5A524">Amber #F5A524</div>
+            <div style="flex:.8;background:#2BB673"></div>
+            <div style="flex:.8;background:#E8574B"></div>
+          </div>
+          <p style="margin-top:1.5mm;font-size:8.2pt;color:var(--muted)">Oran: %60 lacivert · %25 kireç · %10 amber · %5 yeşil (onay) ve mercan (yalnızca uyarı). Yazı tipleri: <b>Poppins</b> (başlık), <b>Inter</b> (gövde), <b>Roboto Mono</b> (örnek adresler).</p>
+        </div>
+        <div class="box">
+          <span class="tag">Görsel dil · fener kancayı gösterir</span>
+          <p style="margin:1mm 0 0"><span class="yes">✓</span> Düz vektör, kurumsal illüstrasyon, lacivert zemin; <b>fener = farkındalık, olta kancası = tehdit</b><br><span class="no">✕</span> Kapüşonlu hacker, kafatası, yeşil matrix kodu, kırmızı alarm, gerçekçi insan yüzü</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">03</span>Hedef kitle: Neden · Kime · Ne · Nasıl</h2>
+      <table style="margin-bottom:3mm">
+        <tr><td style="width:17mm"><b>Neden</b></td><td>KOBİ'ler siber güvenliği "büyük şirket işi" sanıyor; korku dili onları konudan uzaklaştırıyor.</td></tr>
+        <tr><td><b>Kime</b></td><td>IT ekibi olmayan 10-100 çalışanlı Türk KOBİ'leri. Karar veren: işletme sahibi/yönetici. Kullanan: çalışanlar.</td></tr>
+        <tr><td><b>Ne</b></td><td>Aylık oltalama testi + 3 dakikalık mikro eğitim + Bekçi Skoru.</td></tr>
+        <tr><td><b>Nasıl</b></td><td>Mahalle bekçisi gibi: tanıdık, sakin, uyanık. Suçlamaz, öğretir.</td></tr>
+      </table>
+      <div class="grid2">
+        <div class="box">
+          <span class="tag">Birincil persona · karar verici</span>
+          <h3>Derya Hanım, 44 · Muhasebe bürosu sahibi</h3>
+          14 çalışan, IT'si yok. Müşteri verisinin sızmasından ve KVKK yükümlülüklerinden endişeli; teknik terimlerden yoruluyor. <b>LinkedIn, e-posta bülteni.</b><br><i>"Uzman olmanıza gerek yok."</i>
+        </div>
+        <div class="box">
+          <span class="tag">İkincil persona · uygulayıcı</span>
+          <h3>Emre, 29 · E-ticaret operasyon sorumlusu</h3>
+          40 çalışanlı firmada "IT işleri de sana" denmiş. Zamanı ve bütçesi dar; ekip eğitimleri sıkıcı buluyor. <b>Google araması, Reels, LinkedIn.</b><br><i>"Çalışanlarınız eğitim izlemez, 3 dakikalık oyun oynar."</i>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Bekçi kurgusal bir markadır. Gerçek bir şirketle ilişkisi yoktur.</span><span>1 / 2</span></footer>
+</section>
+
+<!-- =============================== SAYFA 2 =============================== -->
+<section class="page">
+  <div class="mini">
+    <svg viewBox="0 0 64 64"><path d="M25 19V13a7 7 0 0 1 14 0v6" stroke="#F5A524" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M19 19h26l-3.5 5h-19z" fill="#F5A524"/><rect x="22" y="24" width="20" height="23" rx="4" fill="none" stroke="#F5A524" stroke-width="4"/><path d="M32 29.5c4.2 4.8 4.2 9 0 12-4.2-3-4.2-7.2 0-12z" fill="#F5A524"/><rect x="18.5" y="47" width="27" height="5" rx="2.5" fill="#F5A524"/></svg>
+    <b>Bekçi</b><span>Marka Stratejisi Dokümanı · Ses, içerik ve sistem</span>
+  </div>
+
+  <main>
+    <section>
+      <h2><span class="n">04</span>Marka sesi: Sade · Sakin · Samimi</h2>
+      <p>Bilgili bir komşu gibi konuşuruz; uzman bir profesör ya da alarm zili gibi değil.</p>
+      <table>
+        <tr><th style="width:22%">Eksen</th><th style="width:26%">Değiliz ←</th><th style="width:26%">Biz</th><th>→ Değiliz</th></tr>
+        <tr><td>Resmiyet</td><td>Kurumsal, soğuk</td><td><b>Saygılı "siz", sıcak</b></td><td>Laubali</td></tr>
+        <tr><td>Teknik düzey</td><td>Jargon dolu</td><td><b>Sade, açıklayan</b></td><td>Küçümseyen</td></tr>
+        <tr><td>Duygu</td><td>Korkutan</td><td><b>Sakin, güven veren</b></td><td>Umursamaz</td></tr>
+        <tr><td>Mizah</td><td>Yok</td><td><b>Hafif, durumdan doğan</b></td><td>Ciddiyetsiz</td></tr>
+      </table>
+      <div class="grid2" style="margin-top:3mm">
+        <div class="box"><span class="tag yes">✓ Kullan</span><p style="margin:1mm 0 0">oltalama (ilk kullanımda: phishing) · göz kulak olmak · bir dakikanızı alır · adım adım · çalışanlar <b>ilk savunma hattı</b>dır · tuzağa düşmek normal, önemli olan fark etmek</p></div>
+        <div class="box"><span class="tag no">✕ Kaçın</span><p style="margin:1mm 0 0">"hacklenmek üzeresiniz" · "felaket" · açıklamasız APT/zero-day · "%100 güvenlik", "garanti" · "insan en zayıf halkadır" · kaynaksız "en sık", "çoğu"</p></div>
+      </div>
+      <div class="two-voice" style="margin-top:3mm">
+        <div class="bad"><span class="lbl no">✕ BÖYLE KONUŞMAYIZ</span><s>"DİKKAT! Saldırganlar şirketinizi hedefliyor!!! Tek tıklama her şeyinizi kaybettirebilir. Hemen önlem alın!"</s></div>
+        <div class="good"><span class="lbl yes">✓ BÖYLE KONUŞURUZ</span>"Kargo SMS'i mi geldi? Linke tıklamadan önce bir dakika durun, alan adına bakın. Emin değilseniz uygulamadan kontrol edin."</div>
+      </div>
+      <p style="margin-top:2mm;font-size:8.4pt;color:var(--muted)"><b>Biçim kuralları:</b> Hitap her zaman "siz" · en fazla 1 ünlem · emoji yalnızca sosyal medyada, en fazla 2 · <b>her içerik somut bir adımla biter:</b> "Bugün yapabileceğiniz tek şey: …"</p>
+    </section>
+
+    <section>
+      <h2><span class="n">05</span>İçerik sütunları ve kanallar</h2>
+      <div class="grid4">
+        <div class="box"><span class="tag">%35 · Farkındalık</span><h3>Bekçi'nin Notu</h3>Haftalık tek bir güvenlik ipucu.</div>
+        <div class="box"><span class="tag">%30 · İlgi</span><h3>Oltayı Tanı</h3>Sahte mesaj anatomisi, "fark eder miydiniz?" testleri.</div>
+        <div class="box"><span class="tag">%20 · Değerlendirme</span><h3>Nöbet Hikâyeleri</h3>KOBİ senaryoları, kurgusal olarak etiketli.</div>
+        <div class="box"><span class="tag">%15 · Karar</span><h3>Bekçi İş Başında</h3>Ürün, Bekçi Skoru, ücretsiz deneme.</div>
+      </div>
+      <table style="margin-top:3mm">
+        <tr><th style="width:20%">Kanal</th><th style="width:20%">Kime</th><th>Ton ayarı</th><th style="width:16%">Uzunluk</th></tr>
+        <tr><td>Blog</td><td>Emre (Google)</td><td>En sade ve açıklayıcı; SEO başlığı soru biçiminde</td><td>900-1.100 kelime</td></tr>
+        <tr><td>LinkedIn</td><td>Derya Hanım</td><td>En profesyonel; iş riski ve çözüm dili</td><td>120-200 kelime</td></tr>
+        <tr><td>Instagram</td><td>Çalışanlar</td><td>En hafif; test, karusel, "fark eder miydiniz?"</td><td>40-80 kelime</td></tr>
+        <tr><td>Reels / Shorts</td><td>Emre, çalışanlar</td><td>Kanca → tek ipucu → slogan</td><td>15-20 sn</td></tr>
+        <tr><td>Ses (TTS)</td><td>Herkes</td><td>Sakin, sıcak yetişkin sesi; <b>tüm içeriklerde aynı ses</b></td><td>~60 sn</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2><span class="n">06</span>Sistem: Sesi tesadüfe bırakmayan üretim akışı</h2>
+      <div class="flow">
+        <div class="st dark"><b>Marka Beyni</b>CO-STAR sistem promptu + bu rehber</div><div class="ar">→</div>
+        <div class="st"><b>Takvim satırı</b>RTF görev promptu (7 gün)</div><div class="ar">→</div>
+        <div class="st"><b>1 kaynak içerik</b>Blog → karusel, video, ses, bülten</div><div class="ar">→</div>
+        <div class="st"><b>Görsel stil bloğu</b>Sabit HEX'li prompt eki</div><div class="ar">→</div>
+        <div class="st dark"><b>Kontrol katmanı</b>Ayrı oturumda hakem: ton · kelime · telif · kaynak</div>
+      </div>
+      <div class="box" style="margin-top:3mm">
+        <span class="tag">Sorumlu kullanım · kırmızı çizgiler</span>
+        <p style="margin:1mm 0 0">① Kaynaksız istatistik ve sıklık ifadesi yok; hukuki bilgi yayından önce doğrulanır. ② Gerçek firma veya kişi "kurban" olarak gösterilmez; hikâyeler kurgusal etiketlidir. ③ Rakip kötülenmez. ④ İsim bazlı stil taklidi yok. ⑤ Örnek sahte adresler <code>.example</code> uzantılıdır, gerçek logo kullanılmaz. ⑥ Yapay zeka kullanımı içeriklerde belirtilir.</p>
+      </div>
+    </section>
+  </main>
+  <footer><span>Ayrıntılar: Marka Analizi · Marka Sesi Rehberi · Marka Beyni Promptları · İçerik Takvimi · Kontrol Listesi</span><span>2 / 2</span></footer>
+</section>
+
+<script>
+  // Taşma kontrolü: bir sayfa A4'e sığmıyorsa konsola yazar.
+  document.querySelectorAll('.page main').forEach((m,i)=>{
+    const over = m.scrollHeight - m.clientHeight;
+    if (over > 0) console.warn('Sayfa ' + (i+1) + ' taşıyor: ' + over + 'px');
+  });
+</script>
+</body>
+</html>
