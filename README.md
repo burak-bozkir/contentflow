@@ -6,6 +6,8 @@ Yapay Zeka ile İçerik Üretimi stajı final projesi. **Bekçi**, 10-100 çalı
 
 **Sonuç:** Bir haftalık içerik seti, tahmini **~37,5 saatten ~5 saate** indi (%86 daha az süre). Ayrıntı: [AI Kullanım Raporu](6-Kontrol-ve-Rapor/AI-Kullanim-Raporu.md)
 
+**Sunum Linki:** https://canva.link/pqnhflt5h6rfad7 
+
 Hazırlayan: Burak Bozkır
 
 ## Teslim Kalemleri
